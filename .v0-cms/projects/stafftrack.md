@@ -1,6 +1,6 @@
 ---
 title: StaffTrack
-description: One calm, clear view of people, contracts and meetings — because workplace software should feel human.
+description: One calm, clear view of people, contracts and meetings, because workplace software should feel human.
 status: published
 tags: [People operations, Web app, UX]
 category: People operations

@@ -1,6 +1,6 @@
 ---
 title: Work Based Learning Student
-description: Real-world web development experience.
+description: Real world web development experience.
 status: published
 tags: [Work experience, Web development]
 dateRange: '2023'

@@ -15,7 +15,7 @@ nextStep: Validate the activity creation flow and its information architecture w
 
 ## The turning point
 
-The concept gives the activity-building flow a clear beginning and a visible next step. That helps the interface feel like a guide rather than a collection of disconnected tools.
+The concept gives the activity building flow a clear beginning and a visible next step. That helps the interface feel like a guide rather than a collection of disconnected tools.
 
 ## The result
 

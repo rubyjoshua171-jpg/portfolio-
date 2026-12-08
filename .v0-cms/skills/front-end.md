@@ -1,5 +1,5 @@
 ---
-title: Front-end development
+title: Front end development
 description: Building clear, responsive interfaces with care for the details.
 status: published
 tags: [HTML, CSS, JavaScript]

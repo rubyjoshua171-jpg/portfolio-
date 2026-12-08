@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Ruby Joshua — Thoughtful digital experiences',
-  description: 'Ruby Joshua is a Cape Town software developer and interface thinker making thoughtful, human-centred digital experiences.',
+  title: 'Ruby Joshua | Thoughtful digital experiences',
+  description: 'Ruby Joshua is a Cape Town software developer and interface thinker making thoughtful, human centered digital experiences.',
   openGraph: {
-    title: 'Ruby Joshua — Thoughtful digital experiences',
+    title: 'Ruby Joshua | Thoughtful digital experiences',
     description: 'Curious by nature. Thoughtful by design.',
     type: 'website',
   },

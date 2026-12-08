@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const project = await cms.getEntry('projects', slug)
   if (!project || project.data.status !== 'published') return { title: 'Project not found' }
-  return { title: `${project.title} — Ruby Joshua`, description: project.data.description }
+  return { title: `${project.title} | Ruby Joshua`, description: project.data.description }
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {

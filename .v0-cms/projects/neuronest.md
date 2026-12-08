@@ -1,10 +1,10 @@
 ---
 title: Neuronest
-description: An AI-powered quiz and activity builder shaped around the way real students think, explore and grow.
+description: An AI powered quiz and activity builder shaped around the way real students think, explore and grow.
 status: published
 tags: [Learning, AI, Product design]
 category: AI learning platform
-problem: A one-size-fits-all activity can miss the way different students explore and remember ideas.
+problem: A one size fits all activity can miss the way different students explore and remember ideas.
 role: Product design and AI experience design.
 tools: [Product design, AI systems, Learning UX]
 liveUrl: https://quiz-and-activity-builder-pkr50165n.vercel.app/neuronest/index.html
@@ -19,5 +19,5 @@ The product centres the activity being created, not the technology behind it. Th
 
 ## The result
 
-A dark, green-leaning visual world gives the learning space a distinct mood. Connected nodes suggest ideas coming together as a quiz or activity takes shape.
+A dark, green leaning visual world gives the learning space a distinct mood. Connected nodes suggest ideas coming together as a quiz or activity takes shape.
 
