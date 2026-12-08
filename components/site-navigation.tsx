@@ -14,6 +14,13 @@ export function SiteNavigation({ caseStudy = false }: { caseStudy?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
+    if (!menuOpen) return
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false) }
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [menuOpen])
+
+  useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
       if (visible) setActiveSection(visible.target.id)
@@ -29,6 +36,7 @@ export function SiteNavigation({ caseStudy = false }: { caseStudy?: boolean }) {
 
   return (
     <header className="site-header">
+      <span className="scroll-progress" aria-hidden="true" />
       <a className="wordmark" href={caseStudy ? '/#top' : '#top'} aria-label="Ruby Joshua — home">
         <span className="wordmark-mark">RJ</span>
         <span className="wordmark-name">Ruby Joshua</span>

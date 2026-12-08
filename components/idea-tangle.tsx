@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 type Idea = { problem: string; project: string; href: string; position: string }
 
@@ -13,6 +13,8 @@ const ideas: Idea[] = [
 
 export function IdeaTangle() {
   const [untangled, setUntangled] = useState(false)
+
+  const touched = useRef(false)
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -33,7 +35,11 @@ export function IdeaTangle() {
     }
 
     window.addEventListener('scroll', reveal, { passive: true })
-    return () => window.removeEventListener('scroll', reveal)
+    const timer = window.setTimeout(() => { if (!touched.current) setUntangled(true) }, 3200)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('scroll', reveal)
+    }
   }, [])
 
   return (
@@ -59,7 +65,7 @@ export function IdeaTangle() {
           </a>
         ))}
       </div>
-      <button className="untangle-button" type="button" aria-pressed={untangled} onClick={() => setUntangled((value) => !value)}>
+      <button className="untangle-button" type="button" aria-pressed={untangled} onClick={() => { touched.current = true; setUntangled((value) => !value) }}>
         {untangled ? 'Tangle the ideas' : 'Untangle the ideas'} <span aria-hidden="true">↗</span>
       </button>
       <p className="tangle-caption">A small question can change the whole interface.</p>

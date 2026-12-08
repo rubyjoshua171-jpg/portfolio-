@@ -14,6 +14,7 @@ aboutBody: |
 currentlyLearning: Accessible interfaces and AI assisted learning experiences.
 currentlyBuilding: Thoughtful tools that make complex ideas easier to use.
 lookingFor: Thoughtful collaborations with people who care about the human side of technology.
+github: https://github.com/rubyjoshua171-jpg
 principles:
   - headline: Make it clear.
     description: Complexity is a design problem waiting for a thoughtful solution.

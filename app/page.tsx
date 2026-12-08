@@ -22,6 +22,7 @@ export default async function HomePage() {
   const skills = skillEntries.filter((skill) => skill.data.status === 'published').sort((a, b) => a.data.order - b.data.order)
   const history = historyEntries.filter((item) => item.data.status === 'published').sort((a, b) => a.data.order - b.data.order)
   const person = profile.data
+  const tools = Array.from(new Set(projects.flatMap((project) => project.data.tools)))
 
   return (
     <>
@@ -42,6 +43,12 @@ export default async function HomePage() {
           </div>
           <a className="scroll-cue" href="#work"><span className="scroll-cue-line" /><span>SCROLL TO EXPLORE</span></a>
         </section>
+
+        <div className="tool-strip" aria-label={`Tools and strengths: ${tools.join(', ')}`}>
+          <div className="tool-track" aria-hidden="true">
+            {[0, 1].map((copy) => <ul key={copy}>{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>)}
+          </div>
+        </div>
 
         <section className="work-section section-shell" id="work" aria-labelledby="work-title">
           <div className="section-intro" data-reveal>
@@ -70,7 +77,7 @@ export default async function HomePage() {
         <section id="about" className="about-section section-shell" aria-labelledby="about-title">
           <div className="about-heading" data-reveal><p className="eyebrow">A little about the person behind the pixels</p><h2 id="about-title">Thoughtful by nature.<br /><em>Curious by design.</em></h2></div>
           <div className="about-grid">
-            <div className="portrait-wrap" data-reveal><Image src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Image%20%2820%29-wp7v88JOm92AqP286Ih7QQB4fyfzag.jpg" alt="Portrait of Ruby Joshua with long dark hair and a black blouse." width={1366} height={1822} sizes="(max-width: 760px) 100vw, 43vw" unoptimized /></div>
+            <div className="portrait-wrap" data-reveal><Image src="/images/ruby-joshua.jpg" alt="Portrait of Ruby Joshua with long dark hair and a black blouse." width={1366} height={1822} sizes="(max-width: 760px) 100vw, 43vw" /></div>
             <div className="about-copy" data-reveal>
               <p className="about-lead">{person.aboutLead}</p>
               <Content markdown={person.aboutBody} className="cms-markdown about-body" />
@@ -94,6 +101,10 @@ export default async function HomePage() {
           <p className="eyebrow" data-reveal>ONE LAST THING</p><h2 id="contact-title" data-reveal>Got something that<br /><em>doesn&apos;t make sense yet?</em></h2>
           <p className="contact-note" data-reveal>Tell me what you&apos;re working through. I&apos;d love to help make it clearer.</p>
           <div className="contact-actions" data-reveal><CopyEmail email={person.email} /></div>
+          <div className="contact-topics" data-reveal>
+            <span>Start with:</span>
+            {['A project idea', 'A job or internship', 'Just saying hello'].map((topic) => <a key={topic} href={`mailto:${person.email}?subject=${encodeURIComponent(topic)}`}>{topic}</a>)}
+          </div>
           <div className="contact-socials">{person.linkedIn && <a href={person.linkedIn} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>}{person.github && <a href={person.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>}</div>
           <footer className="site-footer"><span>{person.title} © {new Date().getFullYear()}</span><a href="#top">Back to the top ↑</a><span>Made with curiosity & care</span></footer>
         </section>
