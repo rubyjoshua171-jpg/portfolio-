@@ -276,3 +276,21 @@ img { display: block; max-width: 100%; }
 .pantry-chips button { padding: 8px 14px; border: 1px solid var(--coral); border-radius: 999px; background: transparent; color: var(--coral); font-size: 12px; cursor: pointer; }
 .pantry-chips button:hover, .pantry-chips button[aria-pressed='true'] { background: var(--coral); color: var(--paper); }
 @media (max-width: 720px) { .pantry-preview { padding-inline: 16px; } }
+
+/* Interactive idea board */
+.idea-tangle { --mx: 0; --my: 0; }
+.idea-note { translate: calc(var(--dx, 0px) + var(--mx) * var(--depth, 0) * 1px) calc(var(--dy, 0px) + var(--my) * var(--depth, 0) * 1px); cursor: grab; user-select: none; -webkit-user-drag: none; transition: left 600ms cubic-bezier(.2,.7,.2,1), top 600ms cubic-bezier(.2,.7,.2,1), right 600ms cubic-bezier(.2,.7,.2,1), bottom 600ms cubic-bezier(.2,.7,.2,1), translate 260ms ease-out, transform 400ms ease, background 300ms ease, color 300ms ease, box-shadow 300ms ease; }
+.idea-note.is-grabbed { z-index: 5; cursor: grabbing; transition: background 300ms ease, color 300ms ease, box-shadow 200ms ease; box-shadow: 10px 14px 0 rgba(168, 69, 47, .22); transform: rotate(-2deg) scale(1.04); }
+.is-dragging { cursor: grabbing; }
+.note-five { top: 52%; left: 36%; transform: rotate(-3deg); }
+.is-untangled .note-five { top: calc(50% - 28px); left: calc(50% - 92px); }
+.is-untangled .note-five { background: var(--coral); border-color: var(--coral); }
+.is-untangled .note-five .project-note b { color: var(--lime); }
+.note-badge { position: absolute; top: -10px; right: -10px; padding: 3px 8px; border-radius: 999px; background: var(--lime); color: var(--night); font-family: var(--font-label); font-size: 9px; font-style: normal; letter-spacing: .06em; text-transform: uppercase; animation: badge-bob 2.4s ease-in-out infinite; }
+@keyframes badge-bob { 50% { transform: translateY(-3px); } }
+.is-untangled .idea-note:hover .problem-note, .is-untangled .idea-note:focus-visible .problem-note { position: absolute; bottom: calc(100% + 8px); left: 0; display: block; padding: 6px 10px; background: var(--paper); border: 1px solid rgba(32, 35, 30, .2); color: var(--ink); font-size: 11px; font-weight: 400; white-space: nowrap; box-shadow: 4px 4px 0 rgba(32, 35, 30, .08); pointer-events: none; }
+.is-untangled .idea-note:hover { box-shadow: 8px 10px 0 rgba(168, 69, 47, .2); }
+.tangle-caption span { display: block; margin-top: 4px; color: var(--coral); }
+@media (hover: none) { .tangle-caption span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .idea-note { translate: var(--dx, 0px) var(--dy, 0px); } .note-badge { animation: none; } }
+@media (max-width: 560px) { .idea-tangle { min-height: 420px; } .is-untangled .note-five { left: calc(50% - 74px); } }
