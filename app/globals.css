@@ -265,3 +265,14 @@ img { display: block; max-width: 100%; }
   .tool-track ul + ul { display: none; }
 }
 @media (max-width: 760px) { .tool-track li { gap: 16px; padding-right: 16px; font-size: 17px; } }
+
+.artwork--pantryswap { background: #f1d8cd; color: var(--ink); }
+.pantry-preview { position: relative; width: 100%; min-height: 420px; padding: 84px 32px 28px; }
+.pantry-heading { margin: 0 0 28px; font-family: var(--font-heading); font-size: clamp(40px, 5vw, 64px); line-height: 1.02; }
+.pantry-heading em { color: var(--coral); }
+.pantry-search { display: flex; align-items: center; gap: 12px; width: min(100%, 520px); padding: 16px 20px; border: 1px solid rgba(32, 35, 30, .22); border-radius: 999px; background: #fff; color: rgba(32, 35, 30, .72); font-size: 14px; box-shadow: 10px 10px 0 rgba(168, 69, 47, .12); }
+.pantry-search span { color: var(--coral); font-size: 20px; line-height: 1; }
+.pantry-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.pantry-chips button { padding: 8px 14px; border: 1px solid var(--coral); border-radius: 999px; background: transparent; color: var(--coral); font-size: 12px; cursor: pointer; }
+.pantry-chips button:hover, .pantry-chips button[aria-pressed='true'] { background: var(--coral); color: var(--paper); }
+@media (max-width: 720px) { .pantry-preview { padding-inline: 16px; } }

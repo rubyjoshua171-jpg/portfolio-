@@ -5,6 +5,7 @@ import { useState } from 'react'
 export function ProjectArtwork({ slug, title }: { slug: string; title: string }) {
   const [fraction, setFraction] = useState(2)
   const [quizBuilt, setQuizBuilt] = useState(false)
+  const [pantryQuery, setPantryQuery] = useState('')
 
   return (
     <div className={`project-artwork artwork--${slug}`} role="group" aria-label={`${title} interface concept preview`}>
@@ -39,6 +40,18 @@ export function ProjectArtwork({ slug, title }: { slug: string; title: string })
           <div className="preview-topline"><span>FITFUEL</span><span>A GENTLER DAILY RHYTHM</span></div>
           <div className="fit-greeting">Small wins<br /><em>add up.</em></div>
           <div className="fit-content"><div className="fit-card"><span>TODAY&apos;S RHYTHM</span><div className="fit-bars"><i /><i /><i /><i /><i /><i /><i /></div><p>A little at a time.</p></div><div className="fit-note"><b>Keep it kind.</b><span>Your pace is still progress.</span></div></div>
+        </div>
+      )}
+      {slug === 'pantryswap' && (
+        <div className="pantry-preview">
+          <div className="preview-topline"><span>PANTRYSWAP</span><span>SEARCH ANY RECIPE</span></div>
+          <p className="pantry-heading">Cook with what<br /><em>you already have.</em></p>
+          <div className="pantry-search"><span aria-hidden="true">⌕</span>{pantryQuery || 'What would you like to cook?'}</div>
+          <div className="pantry-chips">
+            {['Pasta', 'Tomatoes', 'Garlic', 'Spinach'].map((item) => (
+              <button type="button" key={item} aria-pressed={pantryQuery === item} onClick={() => setPantryQuery((current) => (current === item ? '' : item))}>{item}</button>
+            ))}
+          </div>
         </div>
       )}
       {slug === 'learnbuilder' && (
