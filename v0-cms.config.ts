@@ -55,5 +55,16 @@ export default defineConfig({
         order: z.number().int().default(0),
       }),
     }),
+    certifications: defineCollection({
+      label: 'Certificates',
+      schema: defaultSchema.extend({
+        issuer: fields.text().optional(),
+        area: z.enum(['Cloud and data', 'Security and AI', 'Development', 'Business']),
+        issued: fields.text().optional(),
+        whyItMatters: fields.textarea(),
+        certificateUrl: z.string().optional(),
+        order: z.number().int().default(0),
+      }),
+    }),
   },
 })

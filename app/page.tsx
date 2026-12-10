@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Content } from 'v0-cms/react'
+import { CertificateWall } from '@/components/certificate-wall'
 import { CopyEmail } from '@/components/copy-email'
 import { IdeaTangle } from '@/components/idea-tangle'
 import { ProjectArtwork } from '@/components/project-artwork'
@@ -9,11 +10,12 @@ import { ScrollEffects } from '@/components/scroll-effects'
 import { cms } from '@/lib/cms'
 
 export default async function HomePage() {
-  const [profile, projectEntries, skillEntries, historyEntries] = await Promise.all([
+  const [profile, projectEntries, skillEntries, historyEntries, certificateEntries] = await Promise.all([
     cms.getEntry('site', 'portfolio'),
     cms.getEntries('projects'),
     cms.getEntries('skills'),
     cms.getEntries('history'),
+    cms.getEntries('certifications'),
   ])
 
   if (!profile || profile.data.status !== 'published') return null
@@ -21,6 +23,10 @@ export default async function HomePage() {
   const projects = projectEntries.filter((project) => project.data.status === 'published').sort((a, b) => a.data.order - b.data.order)
   const skills = skillEntries.filter((skill) => skill.data.status === 'published').sort((a, b) => a.data.order - b.data.order)
   const history = historyEntries.filter((item) => item.data.status === 'published').sort((a, b) => a.data.order - b.data.order)
+  const certificates = certificateEntries
+    .filter((item) => item.data.status === 'published')
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((item) => ({ slug: item.slug, title: item.title, description: item.data.description ?? '', issuer: item.data.issuer, area: item.data.area, issued: item.data.issued, whyItMatters: item.data.whyItMatters, certificateUrl: item.data.certificateUrl }))
   const person = profile.data
   const tools = Array.from(new Set(projects.flatMap((project) => project.data.tools)))
 
@@ -95,6 +101,11 @@ export default async function HomePage() {
             <div className="skills-column"><p className="small-label">WHAT I BRING</p><div className="skills-grid">{skills.map((skill, index) => <Link className="skill-card" key={skill.slug} href={`#${skill.data.project}`} data-reveal><span className="skill-index">0{index + 1}</span><h3>{skill.title}</h3><p>{skill.data.description}</p><span className="skill-proof">{skill.data.proof}</span><span className="skill-arrow" aria-hidden="true">↗</span></Link>)}</div></div>
             <div className="history-column"><p className="small-label">A LITTLE HISTORY</p><ol className="history-list" data-reveal>{history.map((item) => <li className="history-item" key={item.slug} data-reveal><span className="history-date">{item.data.dateRange}</span><div><h3>{item.data.role}</h3><p>{item.data.organisation}</p><p className="history-description">{item.data.description}</p></div></li>)}</ol></div>
           </div>
+        </section>
+
+        <section id="certificates" className="certificates-section section-shell" aria-labelledby="certificates-title">
+          <div className="section-intro" data-reveal><div><p className="eyebrow">Always learning</p><h2 id="certificates-title">{certificates.length} certificates,<br />one <em>curious mind.</em></h2></div><p className="section-aside">Cloud, security, AI, code and business. Tap any certificate to see what it taught me and why it matters.</p></div>
+          <CertificateWall certificates={certificates} />
         </section>
 
         <section id="contact" className="contact-section section-shell" aria-labelledby="contact-title">

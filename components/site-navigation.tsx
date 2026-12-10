@@ -6,6 +6,7 @@ const sections = [
   { id: 'work', label: 'Work' },
   { id: 'about', label: 'About' },
   { id: 'journey', label: 'Journey' },
+  { id: 'certificates', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },
 ]
 
