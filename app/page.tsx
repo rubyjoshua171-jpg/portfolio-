@@ -7,6 +7,7 @@ import { IdeaTangle } from '@/components/idea-tangle'
 import { ProjectArtwork } from '@/components/project-artwork'
 import { SiteNavigation } from '@/components/site-navigation'
 import { ScrollEffects } from '@/components/scroll-effects'
+import { PortfolioLab } from '@/components/portfolio-lab'
 import { cms } from '@/lib/cms'
 
 export default async function HomePage() {
@@ -107,6 +108,8 @@ export default async function HomePage() {
           <div className="section-intro" data-reveal><div><p className="eyebrow">Always learning</p><h2 id="certificates-title">{certificates.length} certificates,<br />one <em>curious mind.</em></h2></div><p className="section-aside">Cloud, security, AI, code and business. Tap any certificate to see what it taught me and why it matters.</p></div>
           <CertificateWall certificates={certificates} />
         </section>
+
+        <PortfolioLab />
 
         <section id="contact" className="contact-section section-shell" aria-labelledby="contact-title">
           <p className="eyebrow" data-reveal>ONE LAST THING</p><h2 id="contact-title" data-reveal>Got something that<br /><em>doesn&apos;t make sense yet?</em></h2>
